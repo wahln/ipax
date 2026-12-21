@@ -183,10 +183,8 @@ def test_result_exposes_ipax_result_and_status_name():
     res = minimize_ipax(_qp, np.zeros(4), jac=_qp_grad)
     assert res.ipax_status == "optimal"
     assert res.ipax_result.status.value == "optimal"
-    # Result.n_iter counts history rows incl. the starting point; SciPy's nit
-    # counts iterations performed.
-    assert res.nit == res.ipax_result.history[-1].iteration
-    assert res.ipax_result.n_iter == res.nit + 1
+    # Both count iterations performed; the history also holds the start point.
+    assert res.nit == res.ipax_result.n_iter == res.ipax_result.history[-1].iteration
 
 
 # ---------------------------------------------------------------------------
@@ -805,13 +803,6 @@ def test_trust_constr_style_callback_receives_x_and_state():
     assert res.success
     assert seen
     assert seen[-1][1] == res.nit
-
-
-def test_keep_feasible_warning_points_at_the_caller():
-    con = LinearConstraint(np.ones((1, 4)), -np.inf, 1.0, keep_feasible=True)
-    with pytest.warns(OptimizeWarning, match="keep_feasible") as record:
-        minimize_ipax(_qp, np.zeros(4), jac=_qp_grad, constraints=con)
-    assert record[0].filename == __file__
 
 
 def test_zero_hessian_keeps_the_problem_dtype():

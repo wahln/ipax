@@ -26,6 +26,17 @@ from ipax.backend.operators import (
     CSCOperator,
     CSROperator,
 )
+from ipax.errors import (
+    ConfigurationError,
+    DerivativeUnavailableError,
+    FiniteDifferenceWarning,
+    IpaxError,
+    IpaxWarning,
+    LinearSolveError,
+    OptionTypeError,
+    ProblemDefinitionError,
+    UnsupportedBackendError,
+)
 from ipax.options import (
     AcceptableStoppingOptions,
     BarrierOptions,
@@ -64,10 +75,15 @@ __all__ = [
     "COOOperator",
     "CSCOperator",
     "CSROperator",
+    "ConfigurationError",
     "CorrectionsOptions",
     "DenseOptions",
     "DerivativeSources",
+    "DerivativeUnavailableError",
+    "FiniteDifferenceWarning",
     "FunctionProblem",
+    "IpaxError",
+    "IpaxWarning",
     "IterationCallback",
     "IterationInfo",
     "IterationRecord",
@@ -76,9 +92,12 @@ __all__ = [
     "LBFGSOptions",
     "LineSearchOptions",
     "LinearProblem",
+    "LinearSolveError",
     "OptimalityConditionOptions",
+    "OptionTypeError",
     "Options",
     "Problem",
+    "ProblemDefinitionError",
     "QuadraticProblem",
     "RegularizationOptions",
     "RestorationOptions",
@@ -87,8 +106,9 @@ __all__ = [
     "ScalingOptions",
     "SparseOptions",
     "Status",
+    "UnsupportedBackendError",
     "WarmStart",
     "solve",
 ]
 
-__version__ = "0.13.0"
+__version__ = "0.14.0"
